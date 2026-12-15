@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sentora AI — Financial &amp; Market Sentiment Intelligence</title>
+  <meta name="description" content="Project 02: 3-Class Sentiment Analysis on Text Data using Stacked BiGRU & CNN-BiLSTM Hybrid by Naveed Ahmed (SU92-BSCSM-F23-600).">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.19.2/dist/ort.min.js"></script>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-icon">S</span>
+        <span>Sentora <span class="brand-accent">AI</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#analyzer">Analyzer</a>
+        <a href="#benchmarks">Benchmarks</a>
+        <a href="#downloads">Deliverables</a>
+        <a href="https://github.com/iamahmadishtiaq/sentora-sentiment-engine" target="_blank" class="btn-gh">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          GitHub Repo
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-tag">Deep Learning Project 02 &bull; Financial &amp; Market NLP</div>
+      <h1>Executive Sentiment &amp; Hybrid Neural Analytics</h1>
+      <p class="hero-sub">
+        High-accuracy 3-class sentiment classification (<strong>Positive</strong>, <strong>Neutral</strong>, and <strong>Negative</strong>) powered by a <strong>Hybrid 1D-CNN + Attention BiLSTM</strong> and <strong>Stacked BiGRU</strong> running client-side via ONNX WebAssembly.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-lbl">Student Researcher</span>
+          <span class="meta-val">Naveed Ahmed</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-lbl">Roll Number</span>
+          <span class="meta-val font-mono">SU92-BSCSM-F23-600</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-lbl">Program &amp; Section</span>
+          <span class="meta-val">BSCS-7A &bull; Computer Science</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-lbl">Course Supervisor</span>
+          <span class="meta-val">Prof. Dr Munir Ahmad</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="analyzer">
+    <div class="workspace">
+
+      <!-- Input -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Market &amp; Text Sentiment Analyzer</h2>
+            <p class="panel-sub">Analyze single headlines or switch to Batch Mode for multi-line scanning.</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <div class="switcher">
+              <button class="sw-btn active" data-mode="single">Single</button>
+              <button class="sw-btn" data-mode="batch">Batch</button>
+            </div>
+            <div class="switcher">
+              <button class="sw-btn active" data-model="cnn_bilstm">CNN-BiLSTM <span class="badge-tag">81.5%</span></button>
+              <button class="sw-btn" data-model="stacked_bigru">Stacked BiGRU <span class="badge-tag">81.6%</span></button>
+            </div>
+          </div>
+        </div>
+
+        <textarea id="textInput" class="text-box" placeholder="Enter financial news, product feedback, or statement (one per line in Batch Mode)..."></textarea>
+        <div class="text-meta">
+          <div style="display:flex; gap:8px;">
+            <span class="cnt-pill" id="charCount">0 chars</span>
+            <span class="cnt-pill" id="wordCount">0 words</span>
+          </div>
+          <span style="color: var(--emerald); font-weight: 600;">Zero-Backend ONNX WASM</span>
+        </div>
+
+        <div style="font-size:0.84rem; font-weight:700; color:#cbd5e1; margin-bottom:10px;">1-Click Verification Presets</div>
+        <div class="presets-grid">
+          <button class="preset-btn" data-text="Tech giant surges 12% after beating quarterly profit expectations and raising full-year growth guidance!">
+            <span class="p-tag pos">Bullish / Positive</span>
+            <span class="p-snip">"Tech giant surges 12% after beating quarterly profit..."</span>
+          </button>
+          <button class="preset-btn" data-text="Airline shares plunge amid rising fuel costs, weak revenue outlook, and analyst downgrade.">
+            <span class="p-tag neg">Bearish / Negative</span>
+            <span class="p-snip">"Shares plunge amid rising costs, weak revenue outlook..."</span>
+          </button>
+          <button class="preset-btn" data-text="Company scheduled its annual shareholder meeting for Tuesday at 10:00 AM Eastern Time.">
+            <span class="p-tag neu">Neutral / Factual</span>
+            <span class="p-snip">"Company scheduled its annual shareholder meeting..."</span>
+          </button>
+          <button class="preset-btn" data-text="Quarterly results were not bad at all, actually strong profit growth and positive outlook!">
+            <span class="p-tag pos">Negation Resolution</span>
+            <span class="p-snip">"Quarterly results were not bad at all, strong growth..."</span>
+          </button>
+        </div>
+
+        <div id="batchWrap" class="batch-wrap">
+          <div style="font-size:0.84rem; font-weight:700; color:#cbd5e1;">Batch Line-by-Line Results</div>
+          <table class="batch-tbl">
+            <thead><tr><th>Statement</th><th>Sentiment</th><th>Confidence</th></tr></thead>
+            <tbody id="batchBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Output -->
+      <div class="panel">
+        <div class="panel-head">
+          <div>
+            <h2 class="panel-title">Polarity Intelligence Output</h2>
+            <p class="panel-sub">Real-time softmax distribution &amp; salient token extraction.</p>
+          </div>
+        </div>
+
+        <div id="verdictBox" class="verdict-box">
+          <div class="gauge">
+            <svg viewBox="0 0 76 76">
+              <circle class="g-bg" cx="38" cy="38" r="32"></circle>
+              <circle id="gCircle" class="g-fg" cx="38" cy="38" r="32"></circle>
+            </svg>
+            <div id="gTxt" class="g-txt">0%</div>
+          </div>
+          <div>
+            <div id="verdictTitle" style="font-size:1.15rem; font-weight:800; margin-bottom:4px;">Awaiting Input Text...</div>
+            <div id="verdictDesc" style="font-size:0.83rem; color:var(--text-muted);">Enter a headline, review, or switch to Batch Mode.</div>
+          </div>
+        </div>
+
+        <div class="tokens-panel">
+          <div style="font-size:0.78rem; font-weight:700; color:#cbd5e1;">Salient Sentiment Tokens</div>
+          <div id="tokList" class="tok-list">
+            <span style="font-size:0.76rem; color:var(--text-muted); font-style:italic;">No salient tokens detected yet.</span>
+          </div>
+        </div>
+
+        <div class="bars">
+          <div>
+            <div class="bar-head"><span>Positive / Bullish</span><span id="valPos" class="font-mono" style="color:#34d399;">0.0%</span></div>
+            <div class="bar-track"><div id="barPos" class="bar-fill pos"></div></div>
+          </div>
+          <div>
+            <div class="bar-head"><span>Neutral / Factual</span><span id="valNeu" class="font-mono" style="color:#fbbf24;">0.0%</span></div>
+            <div class="bar-track"><div id="barNeu" class="bar-fill neu"></div></div>
+          </div>
+          <div>
+            <div class="bar-head"><span>Negative / Bearish</span><span id="valNeg" class="font-mono" style="color:#f87171;">0.0%</span></div>
+            <div class="bar-track"><div id="barNeg" class="bar-fill neg"></div></div>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:var(--text-muted); padding-top:12px; border-top:1px solid var(--border-color);">
+          <span>Client Inference Latency</span>
+          <span id="latencyVal" class="font-mono" style="color:#34d399; font-weight:700;">-- ms</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Benchmarks -->
+    <section id="benchmarks" class="sec">
+      <div class="sec-head">
+        <div class="eyebrow">Empirical Validation</div>
+        <h2 class="sec-title">Stacked BiGRU vs. Hybrid CNN-BiLSTM Benchmarks</h2>
+        <p class="sec-desc">Trained on 11,899 curated financial news &amp; market sentiment texts across 3 classes and evaluated on 1,192 held-out test specimens.</p>
+      </div>
+
+      <div class="meta-grid" style="margin-bottom:24px;">
+        <div class="meta-card">
+          <span class="meta-lbl">BiGRU 3-Class Test Acc</span>
+          <span class="meta-val" style="color:#34d399; font-size:1.25rem;">81.63%</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-lbl">CNN-BiLSTM 3-Class Test</span>
+          <span class="meta-val" style="color:#fbbf24; font-size:1.25rem;">81.46%</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-lbl">CNN-BiLSTM Macro F1</span>
+          <span class="meta-val" style="color:#34d399; font-size:1.25rem;">73.33%</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-lbl">Neutral F1-Score</span>
+          <span class="meta-val" style="color:#fbbf24; font-size:1.25rem;">89.33%</span>
+        </div>
+      </div>
+
+      <div class="tbl-card">
+        <table class="bench-tbl">
+          <thead>
+            <tr>
+              <th>Model Architecture</th>
+              <th>Best Val Acc</th>
+              <th>Test 3-Class Acc</th>
+              <th>Macro F1</th>
+              <th>Negative F1</th>
+              <th>Neutral F1</th>
+              <th>Positive F1</th>
+              <th>ONNX Size</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="background: rgba(16,185,129,0.06);">
+              <td><strong>Stacked BiGRU (2-Layer)</strong></td>
+              <td style="color:#34d399; font-weight:700;">79.85%</td>
+              <td style="color:#34d399; font-weight:800;">81.63%</td>
+              <td>70.88%</td>
+              <td>53.94%</td>
+              <td style="color:#34d399; font-weight:700;">89.33%</td>
+              <td>69.37%</td>
+              <td>8.86 MB</td>
+            </tr>
+            <tr style="background: rgba(245,158,11,0.05);">
+              <td><strong>Hybrid CNN-BiLSTM + Attention</strong></td>
+              <td style="color:#fbbf24; font-weight:700;">79.85%</td>
+              <td style="color:#fbbf24; font-weight:800;">81.46%</td>
+              <td style="color:#34d399; font-weight:800;">73.33%</td>
+              <td style="color:#34d399; font-weight:700;">61.25%</td>
+              <td>88.96%</td>
+              <td style="color:#34d399; font-weight:700;">69.79%</td>
+              <td>9.74 MB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-wrap">
+        <img src="training_comparison.png" alt="Stacked BiGRU vs Hybrid CNN-BiLSTM Training Curves">
+      </div>
+    </section>
+
+    <!-- Deliverables -->
+    <section id="downloads" class="sec">
+      <div class="sec-head">
+        <div class="eyebrow">Academic Artifacts Hub</div>
+        <h2 class="sec-title">Reports, Dataset, Slides &amp; Video</h2>
+        <p class="sec-desc">All semester project deliverables for Project 02 evaluation.</p>
+      </div>
+
+      <div class="dl-grid">
+        <a href="/downloads/sentora_dataset.zip" class="dl-card" download>
+          <div><div style="font-weight:800; font-size:1.05rem; margin-bottom:8px;">🗂️ Dataset Archive (ZIP)</div><p style="font-size:0.82rem; color:var(--text-muted);">11,899 curated financial sentiment samples (Train, Val, Test CSVs).</p></div>
+          <div class="dl-btn">Download ZIP</div>
+        </a>
+        <a href="/downloads/Project_Report.pdf" class="dl-card" download>
+          <div><div style="font-weight:800; font-size:1.05rem; margin-bottom:8px;">📄 Project Report (PDF)</div><p style="font-size:0.82rem; color:var(--text-muted);">Complete academic report detailing BiGRU &amp; CNN-BiLSTM models.</p></div>
+          <div class="dl-btn">Download PDF</div>
+        </a>
+        <a href="/downloads/Project_Report.docx" class="dl-card" download>
+          <div><div style="font-weight:800; font-size:1.05rem; margin-bottom:8px;">📝 Project Report (DOCX)</div><p style="font-size:0.82rem; color:var(--text-muted);">Editable Word document with architecture &amp; metric tables.</p></div>
+          <div class="dl-btn">Download DOCX</div>
+        </a>
+        <a href="/downloads/Sentora_Presentation.pptx" class="dl-card" download>
+          <div><div style="font-weight:800; font-size:1.05rem; margin-bottom:8px;">📊 Defense Slides (PPTX)</div><p style="font-size:0.82rem; color:var(--text-muted);">10-slide widescreen presentation deck for project defense.</p></div>
+          <div class="dl-btn">Download PPTX</div>
+        </a>
+        <a href="/downloads/Sentora_Presentation.mp4" class="dl-card" download>
+          <div><div style="font-weight:800; font-size:1.05rem; margin-bottom:8px;">🎬 Presentation Video (MP4)</div><p style="font-size:0.82rem; color:var(--text-muted);">Full HD 1080p narrated project walkthrough video.</p></div>
+          <div class="dl-btn">Download MP4</div>
+        </a>
+        <a href="/downloads/cnn_bilstm_sentiment.pth" class="dl-card" download>
+          <div><div style="font-weight:800; font-size:1.05rem; margin-bottom:8px;">🧠 PyTorch Weights (.pth)</div><p style="font-size:0.82rem; color:var(--text-muted);">Trained PyTorch checkpoint for the Hybrid CNN-BiLSTM model.</p></div>
+          <div class="dl-btn">Download .pth</div>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Sentora AI</strong> &bull; Deep Learning Semester Project 02</p>
+      <p style="margin-top:6px;">Prepared by <strong>Naveed Ahmed</strong> (Roll No: <strong>SU92-BSCSM-F23-600</strong>) &bull; Section <strong>BSCS-7A</strong> &bull; Supervised by <strong>Prof. Dr Munir Ahmad</strong></p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

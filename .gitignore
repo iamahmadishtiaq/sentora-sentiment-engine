@@ -1,0 +1,9 @@
+temp_slides/
+temp_audio/
+temp_clips/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+dataset/raw_train.csv
+dataset/raw_valid.csv

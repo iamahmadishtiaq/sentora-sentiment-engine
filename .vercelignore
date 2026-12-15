@@ -1,0 +1,7 @@
+temp_slides/
+temp_audio/
+temp_clips/
+__pycache__/
+.git/
+/dataset/
+/models/
